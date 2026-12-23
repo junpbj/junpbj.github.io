@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <title>Byungjun Park</title>
 <meta name="claude:search" content="Personal academic homepage of Byungjun Park, a master's student working on offline reinforcement learning. Visitors switch between About, Publications and Writing tabs. A plain single-column page with black text on soft off-white and deep green underlines. Also: researcher website, portfolio, CV page.">
-<meta name="description" content="Byungjun Park, master's student in Artificial Intelligence at Chung-Ang University, working on offline reinforcement learning.">
+<meta name="description" content="Byungjun Park, master's student in Artificial Intelligence at Chung-Ang University, interested in reinforcement learning and autonomous agents.">
+<meta property="og:title" content="Byungjun Park">
+<meta property="og:description" content="Master’s student at Chung-Ang University. Reinforcement learning and autonomous agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://junpbj.github.io">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F5C4D'/%3E%3Cpath d='M11 7v18M11 8h6a4 4 0 0 1 0 8h-6M17 16a4.500 4.500 0 0 1 0 9h-6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&display=swap">
@@ -40,15 +44,26 @@ nav a{padding:17px 0 14px;margin-bottom:-1px;border-bottom:3px solid transparent
 nav a:hover{color:var(--ink);background:none}
 nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
 [hidden]{display:none!important}
+.view{scroll-margin-top:120px}
 .latest{padding-top:12px}
-#publications,#writing{padding-top:44px}
+#publications,#writing,.post{padding-top:44px}
+#writing .card+.card{margin-top:16px}
+.paper,.card{padding:22px 24px;border:1px solid #d3d9d3;border-radius:14px;background:#fbfbf9}
+.card{display:block;text-decoration:none}
+.card:hover{background:#fbfbf9;border-color:var(--accent)}
+.card strong{display:block;font-weight:700;line-height:1.4;text-wrap:pretty}
+.card>span{display:block;margin-top:6px;color:var(--soft);font-size:16px}
+.card em{font-size:15px}
+.card .date{margin:0 0 4px;font-size:15px}
+.latest .card+.card{margin-top:12px}
+.card .soon{font-size:14px;margin-top:10px}
 header{display:flow-root;padding-block:44px 28px}
 h1{font-size:clamp(36px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin-bottom:10px}
 header p+p{margin-top:14px}
 .role{font-size:16px;color:var(--soft);margin-bottom:22px}
-.photo{float:right;width:176px;margin:0 0 20px 40px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#1F5C4D;color:#fff;display:grid;place-items:center;font-size:54px;font-weight:600;letter-spacing:-.03em}
+.photo{float:right;width:176px;margin:0 0 20px 40px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#1F5C4D;color:#fff;display:grid;place-items:center;font-size:54px;font-weight:600;letter-spacing:-.03em}
 header .links{margin-top:22px}
-@media(max-width:560px){header{padding-top:24px}.photo{float:none;width:128px;margin:0 0 24px}}
+@media(max-width:560px){header{padding-top:24px}.photo{float:none;width:96px;margin:0 0 20px;font-size:32px}}
 </style>
 <nav aria-label="Pages">
   <a href="#about">About</a>
@@ -75,16 +90,20 @@ header .links{margin-top:22px}
   </div>
 </header>
 <section class="latest">
-  <h2>Latest paper</h2>
-  <p><a href="#publications">Globally Convergent Offline Reinforcement Learning with Smoothed Bellman Residual Minimization</a></p>
-  <p>ICLR 2027</p>
+  <h2>News</h2>
+  <!-- Newest first. Copy this line for each news item -->
+  <a class="card" href="#publications"><span class="date">Dec. 2026</span><strong>Our paper was accepted to ICLR 2027! 🎉</strong><span><em>Globally Convergent Offline Reinforcement Learning with Smoothed Bellman Residual Minimization</em></span></a>
 </section>
 </div>
 
 <style>
-.paper h3{font-size:19px;line-height:1.35;font-weight:600;text-wrap:pretty}
+.year{font-size:18px;font-weight:700;line-height:1.3;margin-bottom:12px}
+.paper+.paper{margin-top:16px}
+.paper+.year{margin-top:32px}
+.paper h3{font-size:19px;line-height:1.35;font-weight:700;text-wrap:pretty}
 .paper p{margin-top:6px}
-.paper .links{margin-top:12px}
+.paper .links{margin-top:10px;gap:6px 18px;font-size:15px}
+.paper .links span{color:#686e6b}
 .paper .minor{margin-top:0;font-size:15px;color:#686e6b}
 .minor a{text-decoration-color:transparent}
 .minor a:hover{text-decoration-color:var(--accent)}
@@ -94,25 +113,43 @@ sup{line-height:0}
 </style>
 <section id="publications" class="view">
   <h2>Publications</h2>
-  <!-- Copy this block for each new paper -->
-  <article class="row paper">
-    <span>2027</span>
+  <!-- One h3.year per year, newest first. Copy the article below it for each new paper -->
+  <h3 class="year">2027</h3>
+  <article class="paper">
     <div>
       <h3>Globally Convergent Offline Reinforcement Learning with Smoothed Bellman Residual Minimization</h3>
       <p><strong>Byungjun Park</strong>, Minhyeok Park, Enoch H. Kang, Kyoungseok Jang<sup>†</sup></p>
       <p><em>International Conference on Learning Representations (<strong>ICLR</strong>), 2027</em></p>
       <p class="minor"><a href="https://icml.cc/virtual/2026/83698">ICML 2026 Workshop: Decision-Making from Offline Datasets to Online Adaptation</a></p>
-      <p>We study when Bellman residual minimization converges globally in offline RL, using a local metric-subregularity inequality for the soft Bellman fixed point.</p>
+      <div class="links"><span>Paper (soon)</span><a href="https://github.com/junpbj/off-gladius-code">Code</a><a href="#off-gladius">Notes</a></div>
+      <!-- When ready, replace <span>Paper (soon)</span> with <a href="...">Paper</a> -->
       <div class="tags"><span>#offline-rl</span><span>#rl-theory</span><span>#optimization</span></div>
-      <!-- When ready: <div class="links"><a href="...">Paper</a><a href="...">Code</a></div> -->
     </div>
   </article>
 </section>
 
 <section id="writing" class="view">
   <h2>Writing</h2>
-  <p>Notes on research and what I am learning. The first post is on its way.</p>
+  <a class="card" href="#off-gladius"><strong>Can Bellman residual minimization find the global optimum?</strong><span>Notes on our ICLR 2027 paper:<br><em>Globally Convergent Offline Reinforcement Learning with Smoothed Bellman Residual Minimization</em></span><span class="soon">Coming soon</span>
+    <div class="tags"><span>#paper-notes</span><span>#offline-rl</span></div></a>
   <!-- For each post: <div class="row"><span>Jan 2027</span><p><a href="writing/post-name.html">Title</a><br>One-line summary.</p></div> -->
+</section>
+
+<style>
+.post{max-width:800px}
+.post>*{max-width:680px}
+.post h1{font-size:clamp(30px,5vw,40px);line-height:1.15;margin:18px 0 12px;text-wrap:balance}
+.post h2{margin:38px 0 10px}
+.about-paper{margin-top:24px}
+.about-paper>span:first-child{margin:0 0 6px}
+.soon-note{margin-top:28px;color:var(--soft)}
+</style>
+<section id="off-gladius" class="view post" data-tab="writing">
+  <a href="#writing">← All writing</a>
+  <h1>Can Bellman residual minimization find the global optimum?</h1>
+  <div class="tags"><span>#paper-notes</span><span>#offline-rl</span></div>
+  <a class="card about-paper" href="#publications"><span>These notes are about our paper</span><strong>Globally Convergent Offline Reinforcement Learning with Smoothed Bellman Residual Minimization</strong><span>ICLR 2027</span></a>
+  <p class="soon-note">Coming soon.</p>
 </section>
 </main>
 
@@ -123,7 +160,8 @@ sup{line-height:0}
   const show = () => {
     const id = views.some(v => '#' + v.id === location.hash) ? location.hash.slice(1) : 'about';
     views.forEach(v => v.hidden = v.id !== id);
-    tabs.forEach(t => t.hash === '#' + id ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+    const tab = document.getElementById(id).dataset.tab || id;
+    tabs.forEach(t => t.hash === '#' + tab ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
     scrollTo(0, 0);
   };
   addEventListener('hashchange', show);
